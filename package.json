@@ -1,0 +1,29 @@
+{
+  "name": "namescope-x402",
+  "version": "1.0.0",
+  "description": "Startup Brand, RDAP Domain (.com/.ai/.io/.dev/.fun), npm/PyPI/crates.io/GitHub & Social Handle Collision Scanner (Shareable Reports, CLI, Remote MCP & x402 Base USDC).",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "namescope-x402": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "domain-availability",
+    "rdap-api",
+    "brand-check",
+    "npm-name-check",
+    "startup-naming",
+    "handle-checker",
+    "x402",
+    "mcp"
+  ],
+  "author": "GeWenbo (gewenbo.eth)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

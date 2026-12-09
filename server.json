@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gewenbo01-debug/namescope-x402",
+  "description": "Live RDAP multi-TLD domain (.com/.ai/.io/.dev/.fun), npm/PyPI/crates.io/GitHub & Bluesky handle collision radar with x402 Base USDC deep audit.",
+  "version": "1.0.0",
+  "websiteUrl": "https://namescope.psyverse.fun",
+  "repository": {
+    "url": "https://github.com/gewenbo01-debug/namescope-x402",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://namescope.psyverse.fun/mcp"
+    }
+  ]
+}
