@@ -171,7 +171,7 @@ export async function routeRequest(req, res, deps = {}) {
     }
   }
 
-  if (pathname === "/api/deep-check" && method === "GET") {
+  if (pathname === "/api/deep-check" && (method === "GET" || rawMethod === "POST")) {
     const resourceUrl = `${baseUrl}/api/deep-check`;
     const description = "Deep RDAP brand clearance + clean variant availability audit ($0.01 Base USDC)";
     let paymentPayload = null;
@@ -190,14 +190,17 @@ export async function routeRequest(req, res, deps = {}) {
       return sendJson(res, 402, reqBody, { "PAYMENT-REQUIRED": encodeBase64Json(reqBody) }, isHead);
     }
 
+    const bodyParams = rawMethod === "POST" ? await readJsonBody(req).catch(() => ({})) : {};
+    const params = { ...query, ...bodyParams };
+
     const settled = await verifyAndSettleX402({
       paymentPayload,
       amountAtomic: PRICING.deepAuditAtomic,
       resourceUrl,
       description,
       preVerifyFn: async () => {
-        if (!query.name) throw new Error("Missing required query parameter: name");
-        normalizeBrandSlug(query.name);
+        if (!params.name) throw new Error("Missing required parameter: name");
+        normalizeBrandSlug(params.name);
       },
     });
     if (!settled.ok) {
@@ -205,7 +208,7 @@ export async function routeRequest(req, res, deps = {}) {
     }
 
     try {
-      const report = await runBrandScan(query.name, { fetchImpl, includeVariants: true });
+      const report = await runBrandScan(params.name, { fetchImpl, includeVariants: true });
       const receipt = encodeBase64Json({
         settled: true,
         payer: settled.payer,
