@@ -1,5 +1,7 @@
 # NameScope x402
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-namescope-x402-7c6630e1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-namescope-x402-7c6630e1)
+
 Clear **14 brand surfaces in 1 second** via official IANA RDAP, Cloudflare DNS-over-HTTPS, npm, PyPI, crates.io, GitHub, Bluesky, and HuggingFace—with shareable reports, SVG clearance badges, local `stdio` MCP, Remote Streamable HTTP MCP, and x402 Base USDC deep audits.
 
 ## Links
